@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FFF0D2;
+  --color-espresso: #542516;
+  --color-dark-coffee: #351208;
+  --color-caramel: #B87942;
+  --color-beige: #EAD0B2;
+  --color-offwhite: #FFF9EE;
+
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --cream: #FFF0D2;
+  --espresso: #542516;
+  --dark-coffee: #351208;
+  --caramel: #B87942;
+  --beige: #EAD0B2;
+  --offwhite: #FFF9EE;
+}
+
+html {
+  background-color: #FFF0D2;
+  color: #351208;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  scroll-behavior: auto;
+}
+
+body {
+  overflow-x: hidden;
+  background-color: #FFF0D2;
+  color: #351208;
+}
+
+/* Subtle organic editorial film grain overlay */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Soft radial blend so studio-lit products emerge seamlessly from organic brown shapes */
+.product-emerge-mask {
+  -webkit-mask-image: radial-gradient(ellipse 68% 72% at 50% 50%, #000 58%, rgba(0, 0, 0, 0.72) 72%, transparent 94%);
+  mask-image: radial-gradient(ellipse 68% 72% at 50% 50%, #000 58%, rgba(0, 0, 0, 0.72) 72%, transparent 94%);
+}
+
+/* Custom warm scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF0D2;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #542516;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #351208;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
